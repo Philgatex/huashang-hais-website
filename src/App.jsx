@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // --- Framer Motion Variants ---
@@ -202,7 +202,7 @@ function App() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex flex-wrap justify-end gap-x-6 text-lg items-center"> {/* Added items-center */}
-            {['Home', 'About', 'Services', 'Payroll', 'Resources', 'Contact'].map((item, index) => (
+            {['Home', 'About', 'Services', 'Pricing', 'Resources', 'FAQ', 'Contact'].map((item, index) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase().replace(/\s/g, '')}`}
@@ -282,7 +282,7 @@ function App() {
             exit="exit"
             variants={mobileMenuVariants}
           >
-            {['Home', 'About', 'Services', 'Payroll', 'Resources', 'Contact'].map((item) => (
+            {['Home', 'About', 'Services', 'Pricing', 'Resources', 'FAQ', 'Contact'].map((item) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase().replace(/\s/g, '')}`}
@@ -421,6 +421,39 @@ function App() {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-primary-900 opacity-20 group-hover:opacity-10 transition-opacity"></div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Statistics Section */}
+        <motion.section
+          className="py-16 md:py-20 bg-primary-600 text-white-custom"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <div className="container">
+            <motion.div
+              className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12"
+              variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+            >
+              <motion.div variants={itemVariants} className="text-center">
+                <div className="text-5xl md:text-6xl font-heading font-bold text-accent-300 mb-2">500+</div>
+                <div className="text-lg md:text-xl opacity-90">Clients Served</div>
+              </motion.div>
+              <motion.div variants={itemVariants} className="text-center">
+                <div className="text-5xl md:text-6xl font-heading font-bold text-accent-300 mb-2">10K+</div>
+                <div className="text-lg md:text-xl opacity-90">Employees Managed</div>
+              </motion.div>
+              <motion.div variants={itemVariants} className="text-center">
+                <div className="text-5xl md:text-6xl font-heading font-bold text-accent-300 mb-2">98%</div>
+                <div className="text-lg md:text-xl opacity-90">Client Satisfaction</div>
+              </motion.div>
+              <motion.div variants={itemVariants} className="text-center">
+                <div className="text-5xl md:text-6xl font-heading font-bold text-accent-300 mb-2">15+</div>
+                <div className="text-lg md:text-xl opacity-90">Years Experience</div>
+              </motion.div>
             </motion.div>
           </div>
         </motion.section>
@@ -624,6 +657,270 @@ function App() {
           </div>
         </motion.section>
 
+        {/* Client Logos Section */}
+        <motion.section
+          className="py-16 md:py-20 bg-white dark:bg-neutral-800"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <div className="container text-center">
+            <h3 className="text-base text-primary-600 font-semibold mb-3">TRUSTED BY</h3>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-800 mb-12 dark:text-white-custom">
+              Leading Organizations Across Kenya
+            </h2>
+            <motion.div
+              className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-70"
+              variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            >
+              {['Safaricom', 'KCB Bank', 'Equity Bank', 'East African Breweries', 'Nairobi Hospital', 'Chandaria Industries'].map((client, index) => (
+                <motion.div
+                  key={client}
+                  variants={itemVariants}
+                  className="bg-neutral-100 dark:bg-neutral-700 rounded-lg p-6 flex items-center justify-center h-24 hover:opacity-100 transition-opacity"
+                >
+                  <span className="text-neutral-600 dark:text-neutral-300 font-semibold text-sm text-center">{client}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Case Studies Section */}
+        <motion.section
+          className="py-16 md:py-24 bg-neutral-50 dark:bg-neutral-900"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="container">
+            <h3 className="text-base text-primary-600 font-semibold mb-3 text-center">SUCCESS STORIES</h3>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary-800 mb-14 text-center dark:text-white-custom">
+              Real Results for Real Businesses
+            </h2>
+            <motion.div
+              className="grid grid-cols-1 lg:grid-cols-2 gap-10"
+              variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+            >
+              {/* Case Study 1 */}
+              <motion.div
+                variants={itemVariants}
+                className="bg-white dark:bg-neutral-800 rounded-2xl shadow-strong p-8 border border-neutral-200 dark:border-neutral-700"
+              >
+                <div className="flex items-center mb-6">
+                  <div className="w-16 h-16 bg-primary-100 dark:bg-primary-700 rounded-full flex items-center justify-center text-3xl mr-4">
+                    🏢
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-heading font-bold text-primary-800 dark:text-white-custom">Manufacturing Efficiency Boost</h3>
+                    <p className="text-neutral-600 dark:text-neutral-400">Leading Manufacturing Company</p>
+                  </div>
+                </div>
+                <div className="space-y-4 text-neutral-700 dark:text-neutral-300">
+                  <p><strong className="text-primary-700 dark:text-accent-300">Challenge:</strong> Manual payroll processing for 800+ employees causing errors and delays.</p>
+                  <p><strong className="text-primary-700 dark:text-accent-300">Solution:</strong> Implemented automated payroll system with employee self-service portal.</p>
+                  <p><strong className="text-primary-700 dark:text-accent-300">Results:</strong></p>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li>90% reduction in payroll processing time</li>
+                    <li>Zero payroll errors in 12 months</li>
+                    <li>75% decrease in HR administrative costs</li>
+                    <li>95% employee satisfaction with ESS portal</li>
+                  </ul>
+                </div>
+              </motion.div>
+
+              {/* Case Study 2 */}
+              <motion.div
+                variants={itemVariants}
+                className="bg-white dark:bg-neutral-800 rounded-2xl shadow-strong p-8 border border-neutral-200 dark:border-neutral-700"
+              >
+                <div className="flex items-center mb-6">
+                  <div className="w-16 h-16 bg-accent-100 dark:bg-accent-700 rounded-full flex items-center justify-center text-3xl mr-4">
+                    🏥
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-heading font-bold text-primary-800 dark:text-white-custom">Healthcare Compliance Excellence</h3>
+                    <p className="text-neutral-600 dark:text-neutral-400">Major Healthcare Provider</p>
+                  </div>
+                </div>
+                <div className="space-y-4 text-neutral-700 dark:text-neutral-300">
+                  <p><strong className="text-primary-700 dark:text-accent-300">Challenge:</strong> Compliance issues with labor laws and difficulty tracking employee certifications.</p>
+                  <p><strong className="text-primary-700 dark:text-accent-300">Solution:</strong> Custom HRMS with compliance tracking and automated certification renewal alerts.</p>
+                  <p><strong className="text-primary-700 dark:text-accent-300">Results:</strong></p>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li>100% compliance with labor regulations</li>
+                    <li>Automated tracking for 500+ staff certifications</li>
+                    <li>60% reduction in compliance-related incidents</li>
+                    <li>KES 2M saved in potential fines</li>
+                  </ul>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Industries Served Section */}
+        <motion.section
+          className="py-16 md:py-24 bg-white dark:bg-neutral-800"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="container">
+            <h3 className="text-base text-primary-600 font-semibold mb-3 text-center">OUR EXPERTISE</h3>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary-800 mb-14 text-center dark:text-white-custom">
+              Industries We Serve
+            </h2>
+            <motion.div
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+              variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+            >
+              {[
+                { icon: '🏭', name: 'Manufacturing', desc: 'Complex shift & production payroll' },
+                { icon: '🏥', name: 'Healthcare', desc: 'Compliance & certification tracking' },
+                { icon: '🏦', name: 'Financial Services', desc: 'Secure HR data management' },
+                { icon: '🛒', name: 'Retail', desc: 'Multi-location workforce management' },
+                { icon: '🏗️', name: 'Construction', desc: 'Project-based staffing solutions' },
+                { icon: '📱', name: 'Technology', desc: 'Scalable HR for growing teams' },
+                { icon: '🎓', name: 'Education', desc: 'Academic staff management' },
+                { icon: '🚚', name: 'Logistics', desc: 'Fleet & driver HR management' },
+              ].map((industry) => (
+                <motion.div
+                  key={industry.name}
+                  variants={itemVariants}
+                  className="bg-neutral-50 dark:bg-neutral-700 rounded-xl p-6 text-center hover:shadow-strong transition-shadow"
+                  whileHover={{ y: -5 }}
+                >
+                  <div className="text-5xl mb-3">{industry.icon}</div>
+                  <h3 className="text-lg font-heading font-semibold text-primary-800 dark:text-white-custom mb-2">{industry.name}</h3>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400">{industry.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Pricing Section */}
+        <motion.section
+          className="py-16 md:py-24 bg-neutral-50 dark:bg-neutral-900"
+          id="pricing"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="container">
+            <h3 className="text-base text-primary-600 font-semibold mb-3 text-center">PRICING PLANS</h3>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary-800 mb-6 text-center dark:text-white-custom">
+              Flexible Solutions for Every Business Size
+            </h2>
+            <p className="text-xl text-neutral-600 dark:text-neutral-400 text-center max-w-3xl mx-auto mb-14">
+              Choose the perfect plan for your organization. All plans include our core HR features with scalable options.
+            </p>
+            <motion.div
+              className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+              variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+            >
+              {/* Starter Plan */}
+              <motion.div
+                variants={itemVariants}
+                className="bg-white dark:bg-neutral-800 rounded-2xl shadow-strong p-8 border-2 border-neutral-200 dark:border-neutral-700 flex flex-col"
+              >
+                <h3 className="text-2xl font-heading font-bold text-primary-800 dark:text-white-custom mb-2">Starter</h3>
+                <p className="text-neutral-600 dark:text-neutral-400 mb-6">Perfect for small businesses</p>
+                <div className="mb-6">
+                  <span className="text-5xl font-heading font-bold text-primary-700 dark:text-accent-300">KES 15K</span>
+                  <span className="text-neutral-600 dark:text-neutral-400">/month</span>
+                </div>
+                <ul className="space-y-3 mb-8 flex-grow">
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Up to 50 employees</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Basic payroll automation</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Employee self-service portal</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Statutory compliance (PAYE, NSSF, SHIF)</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Email support</span></li>
+                </ul>
+                <motion.button
+                  className="bg-primary-600 hover:bg-primary-700 text-white-custom px-6 py-3 rounded-full font-semibold w-full"
+                  whileHover={buttonHover}
+                  whileTap={buttonTap}
+                  onClick={() => scrollToSection('contact')}
+                >
+                  Get Started
+                </motion.button>
+              </motion.div>
+
+              {/* Professional Plan - Featured */}
+              <motion.div
+                variants={itemVariants}
+                className="bg-primary-600 text-white-custom rounded-2xl shadow-xl p-8 border-4 border-accent-500 flex flex-col relative transform md:scale-105"
+              >
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent-500 text-white-custom px-4 py-1 rounded-full text-sm font-semibold">
+                  MOST POPULAR
+                </div>
+                <h3 className="text-2xl font-heading font-bold mb-2">Professional</h3>
+                <p className="opacity-90 mb-6">Ideal for growing companies</p>
+                <div className="mb-6">
+                  <span className="text-5xl font-heading font-bold">KES 45K</span>
+                  <span className="opacity-90">/month</span>
+                </div>
+                <ul className="space-y-3 mb-8 flex-grow">
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Up to 250 employees</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Advanced payroll & benefits management</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>HR analytics & reporting dashboard</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Leave & attendance tracking</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Performance management tools</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Priority phone & email support</span></li>
+                  <li className="flex items-start"><span className="text-accent-300 mr-2">✓</span><span>Quarterly compliance review</span></li>
+                </ul>
+                <motion.button
+                  className="bg-accent-500 hover:bg-accent-600 text-white-custom px-6 py-3 rounded-full font-semibold w-full"
+                  whileHover={buttonHover}
+                  whileTap={buttonTap}
+                  onClick={() => scrollToSection('contact')}
+                >
+                  Get Started
+                </motion.button>
+              </motion.div>
+
+              {/* Enterprise Plan */}
+              <motion.div
+                variants={itemVariants}
+                className="bg-white dark:bg-neutral-800 rounded-2xl shadow-strong p-8 border-2 border-neutral-200 dark:border-neutral-700 flex flex-col"
+              >
+                <h3 className="text-2xl font-heading font-bold text-primary-800 dark:text-white-custom mb-2">Enterprise</h3>
+                <p className="text-neutral-600 dark:text-neutral-400 mb-6">For large organizations</p>
+                <div className="mb-6">
+                  <span className="text-5xl font-heading font-bold text-primary-700 dark:text-accent-300">Custom</span>
+                </div>
+                <ul className="space-y-3 mb-8 flex-grow">
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Unlimited employees</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Custom HR workflow automation</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Advanced analytics & AI insights</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Multi-location support</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">API integration & custom development</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">Dedicated account manager</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">24/7 priority support</span></li>
+                  <li className="flex items-start"><span className="text-green-500 mr-2">✓</span><span className="text-neutral-700 dark:text-neutral-300">On-site training & setup</span></li>
+                </ul>
+                <motion.button
+                  className="bg-primary-600 hover:bg-primary-700 text-white-custom px-6 py-3 rounded-full font-semibold w-full"
+                  whileHover={buttonHover}
+                  whileTap={buttonTap}
+                  onClick={() => scrollToSection('contact')}
+                >
+                  Contact Sales
+                </motion.button>
+              </motion.div>
+            </motion.div>
+            <p className="text-center text-neutral-600 dark:text-neutral-400 mt-10">
+              All prices are in Kenyan Shillings (KES). Custom quotes available for specific requirements.
+            </p>
+          </div>
+        </motion.section>
+
         {/* Resources / Blog Section */}
         <motion.section
           className="py-16 md:py-24 bg-white text-neutral-800
@@ -783,6 +1080,154 @@ function App() {
           </div>
         </motion.section>
 
+        {/* Team Section */}
+        <motion.section
+          className="py-16 md:py-24 bg-white dark:bg-neutral-800"
+          id="team"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="container">
+            <h3 className="text-base text-primary-600 font-semibold mb-3 text-center">OUR TEAM</h3>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary-800 mb-6 text-center dark:text-white-custom">
+              Meet the Experts Behind Your Success
+            </h2>
+            <p className="text-xl text-neutral-600 dark:text-neutral-400 text-center max-w-3xl mx-auto mb-14">
+              Our team of HR professionals, software engineers, and compliance experts are dedicated to delivering excellence.
+            </p>
+            <motion.div
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+              variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            >
+              {[
+                { name: 'Patricia Wanjiku', role: 'CEO & Founder', image: 'https://api.dicebear.com/8.x/avataaars/svg?seed=Patricia&radius=50', desc: '20+ years in HR management' },
+                { name: 'James Omondi', role: 'CTO', image: 'https://api.dicebear.com/8.x/avataaars/svg?seed=James&radius=50', desc: 'Expert in HRMS development' },
+                { name: 'Grace Muthoni', role: 'Head of Compliance', image: 'https://api.dicebear.com/8.x/avataaars/svg?seed=Grace&radius=50', desc: 'Labor law specialist' },
+                { name: 'David Kamau', role: 'Lead Developer', image: 'https://api.dicebear.com/8.x/avataaars/svg?seed=David&radius=50', desc: 'Full-stack engineer' },
+              ].map((member) => (
+                <motion.div
+                  key={member.name}
+                  variants={itemVariants}
+                  className="bg-neutral-50 dark:bg-neutral-700 rounded-2xl p-6 text-center shadow-smooth hover:shadow-strong transition-shadow"
+                  whileHover={{ y: -5 }}
+                >
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md"
+                  />
+                  <h3 className="text-xl font-heading font-bold text-primary-800 dark:text-white-custom mb-1">{member.name}</h3>
+                  <p className="text-primary-600 dark:text-accent-300 font-semibold mb-2">{member.role}</p>
+                  <p className="text-neutral-600 dark:text-neutral-400 text-sm">{member.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* FAQ Section */}
+        <motion.section
+          className="py-16 md:py-24 bg-neutral-50 dark:bg-neutral-900"
+          id="faq"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="container max-w-4xl">
+            <h3 className="text-base text-primary-600 font-semibold mb-3 text-center">FAQ</h3>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary-800 mb-14 text-center dark:text-white-custom">
+              Frequently Asked Questions
+            </h2>
+            <motion.div
+              className="space-y-4"
+              variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+            >
+              {[
+                {
+                  q: 'How quickly can we get started with your HR platform?',
+                  a: 'Implementation typically takes 2-4 weeks depending on your organization size. Our team handles data migration, system setup, and staff training to ensure a smooth transition.'
+                },
+                {
+                  q: 'Is my employee data secure on your platform?',
+                  a: 'Absolutely. We use bank-level encryption (AES-256), secure cloud hosting, regular security audits, and comply with Kenya Data Protection Act. All data is stored on secure servers with daily backups.'
+                },
+                {
+                  q: 'Can your system handle multiple locations or branches?',
+                  a: 'Yes, our Professional and Enterprise plans support multi-location management with centralized reporting and location-specific configurations for different branches or offices.'
+                },
+                {
+                  q: 'Do you provide training for our HR team?',
+                  a: 'Yes! All plans include comprehensive training. We offer online tutorials, documentation, and live training sessions. Enterprise clients receive on-site training and dedicated support.'
+                },
+                {
+                  q: 'What happens to our data if we decide to leave?',
+                  a: 'You own your data. We provide full data export in standard formats (CSV, Excel, PDF) at any time. There are no lock-in contracts, and we assist with smooth data migration if needed.'
+                },
+                {
+                  q: 'Does the system stay updated with Kenyan tax law changes?',
+                  a: 'Yes, we monitor all statutory changes (KRA tax bands, NSSF, SHIF rates, etc.) and automatically update our system to ensure continuous compliance. You\'ll be notified of any changes.'
+                },
+                {
+                  q: 'Can we integrate your system with our existing accounting software?',
+                  a: 'Yes, we offer API integrations with popular accounting platforms like QuickBooks, Sage, and custom ERP systems. Our Enterprise plan includes custom integration development.'
+                },
+                {
+                  q: 'What kind of support do you provide?',
+                  a: 'Support varies by plan: Starter gets email support (24-48hr response), Professional gets priority phone/email support (4-8hr response), and Enterprise gets 24/7 dedicated support with a personal account manager.'
+                },
+              ].map((faq, index) => (
+                <motion.details
+                  key={index}
+                  variants={itemVariants}
+                  className="bg-white dark:bg-neutral-800 rounded-xl p-6 shadow-smooth border border-neutral-200 dark:border-neutral-700 group"
+                >
+                  <summary className="cursor-pointer font-heading font-semibold text-lg text-primary-800 dark:text-white-custom list-none flex justify-between items-center">
+                    <span>{faq.q}</span>
+                    <span className="text-primary-600 dark:text-accent-300 text-2xl group-open:rotate-180 transition-transform">▼</span>
+                  </summary>
+                  <p className="mt-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">{faq.a}</p>
+                </motion.details>
+              ))}
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Newsletter Section */}
+        <motion.section
+          className="py-16 md:py-20 bg-gradient-to-r from-primary-700 to-primary-900 text-white-custom"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <div className="container text-center max-w-3xl">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Stay Ahead with HR Insights</h2>
+            <p className="text-xl opacity-90 mb-8">
+              Subscribe to our newsletter for the latest HR trends, compliance updates, and exclusive tips delivered monthly.
+            </p>
+            <form className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                className="w-full sm:w-96 px-6 py-4 rounded-full text-neutral-800 focus:ring-4 focus:ring-accent-300 focus:outline-none shadow-lg"
+                required
+              />
+              <motion.button
+                type="submit"
+                className="bg-accent-500 hover:bg-accent-600 text-white-custom px-8 py-4 rounded-full font-semibold text-lg shadow-lg whitespace-nowrap"
+                whileHover={buttonHover}
+                whileTap={buttonTap}
+              >
+                Subscribe Now
+              </motion.button>
+            </form>
+            <p className="text-sm opacity-75 mt-4">We respect your privacy. Unsubscribe anytime.</p>
+          </div>
+        </motion.section>
+
         {/* Contact Us Section */}
         <motion.section
           className="py-16 md:py-24 bg-primary-900 text-white-custom"
@@ -887,8 +1332,11 @@ function App() {
               <li><a href="#home" onClick={() => scrollToSection('home')} className="hover:text-accent-300 transition-colors">Home</a></li>
               <li><a href="#about" onClick={() => scrollToSection('about')} className="hover:text-accent-300 transition-colors">About Us</a></li>
               <li><a href="#services" onClick={() => scrollToSection('services')} className="hover:text-accent-300 transition-colors">Services</a></li>
+              <li><a href="#pricing" onClick={() => scrollToSection('pricing')} className="hover:text-accent-300 transition-colors">Pricing</a></li>
               <li><a href="#payroll" onClick={() => scrollToSection('payroll')} className="hover:text-accent-300 transition-colors">Payroll Calculator</a></li>
               <li><a href="#resources" onClick={() => scrollToSection('resources')} className="hover:text-accent-300 transition-colors">Resources</a></li>
+              <li><a href="#team" onClick={() => scrollToSection('team')} className="hover:text-accent-300 transition-colors">Team</a></li>
+              <li><a href="#faq" onClick={() => scrollToSection('faq')} className="hover:text-accent-300 transition-colors">FAQ</a></li>
               <li><a href="#contact" onClick={() => scrollToSection('contact')} className="hover:text-accent-300 transition-colors">Contact</a></li>
               {/* New Footer Links */}
               <li><a href="https://your-ess-portal.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-300 transition-colors">ESS Portal</a></li>
